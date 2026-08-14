@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Shop</title>
+
+
+    <!-- Bootstrap CSS -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <nav class="navbar navbar-light bg-white shadow-sm">
+
+        <div class="container">
+
+
+            <!-- LOGO -->
+
+            <a
+                href="#"
+                class="navbar-brand fw-bold fs-4"
+            >
+
+                🛍️ My Shop
+
+            </a>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div>
+
+
+                <!-- LOGIN -->
+
+                <button
+                    id="loginButton"
+                    class="btn btn-outline-success"
+                    onclick="showLogin()"
+                >
+
+                    🔐 Login
+
+                </button>
+
+
+                <!-- USER -->
+
+                <span
+                    id="userName"
+                    class="fw-bold text-primary ms-2"
+                >
+                </span>
+
+
+                <!-- ORDERS -->
+
+                <button
+                    id="ordersButton"
+                    class="btn btn-outline-primary ms-2 d-none"
+                    onclick="showOrders()"
+                >
+
+                    📦 My Orders
+
+                </button>
+
+
+                <!-- LOGOUT -->
+
+                <button
+                    id="logoutButton"
+                    class="btn btn-danger ms-2 d-none"
+                    onclick="logout()"
+                >
+
+                    Logout
+
+                </button>
+
+
+                <!-- CART -->
+
+                <button
+                    class="btn btn-primary ms-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#cartModal"
+                >
+
+                    🛒 Cart
+
+                    <span
+                        id="cartCount"
+                        class="badge bg-danger"
+                    >
+
+                        0
+
+                    </span>
+
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================== -->
+
+    <section class="bg-primary text-white py-5">
+
+        <div class="container text-center">
+
+
+            <h1 class="display-4 fw-bold">
+
+                Welcome to My Shop
+
+            </h1>
+
+
+            <p class="lead">
+
+                Find the best products
+                at the best prices.
+
+            </p>
+
+
+            <button
+                class="btn btn-light btn-lg"
+                onclick="goToProducts()"
+            >
+
+                Shop Now
+
+            </button>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PRODUCTS
+    ========================== -->
+
+   <!-- =========================
+     PRODUCTS SECTION
+========================== -->
+
+<section id="products" class="py-5">
+
+    <div class="container">
+
+        <!-- Heading -->
+
+        <h2 class="text-center fw-bold mb-4">
+            Our Products
+        </h2>
+
+
+        <!-- =========================
+             SEARCH + SORT
+        ========================== -->
+
+        <div class="row g-3 mb-4">
+
+
+            <!-- Search -->
+
+            <div class="col-md-8">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    class="form-control"
+                    placeholder="🔍 Search product..."
+                >
+
+            </div>
+
+
+            <!-- Sort -->
+
+            <div class="col-md-4">
+
+                <select
+                    id="sortSelect"
+                    class="form-select"
+                    onchange="sortProducts()"
+                >
+
+                    <option value="default">
+                        Sort Products
+                    </option>
+
+                    <option value="low">
+                        Price: Low → High
+                    </option>
+
+                    <option value="high">
+                        Price: High → Low
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             CATEGORY BUTTONS
+        ========================== -->
+
+        <div
+            class="
+                d-flex
+                flex-wrap
+                justify-content-center
+                gap-2
+                mb-4
+            "
+        >
+
+            <button
+                class="btn btn-primary"
+                onclick="filterCategory('All')"
+            >
+                All
+            </button>
+
+
+            <button
+                class="btn btn-outline-primary"
+                onclick="
+                    filterCategory('electronics')
+                "
+            >
+                Electronics
+            </button>
+
+
+            <button
+                class="btn btn-outline-primary"
+                onclick="
+                    filterCategory('jewelery')
+                "
+            >
+                Jewelery
+            </button>
+
+
+            <button
+                class="btn btn-outline-primary"
+                onclick="
+                    filterCategory(`&quot;men's clothing&quot;)
+                "
+            >
+                Men's Clothing
+            </button>
+
+
+            <button
+                class="btn btn-outline-primary"
+                onclick="
+                    filterCategory(&quot;women's clothing&quot;)
+                "
+            >
+                Women's Clothing
+            </button>
+
+        </div>
+
+
+        <!-- =========================
+             PRODUCTS WILL COME HERE
+        ========================== -->
+
+        <div
+            id="productList"
+            class="row g-4"
+        >
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- =========================
+         PRODUCT DETAILS
+    ========================== -->
+
+    <section
+        id="productDetailsSection"
+        class="py-5 bg-light d-none"
+    >
+
+        <div class="container">
+
+
+            <button
+                class="btn btn-secondary mb-4"
+                onclick="backToProducts()"
+            >
+
+                ← Back to Products
+
+            </button>
+
+
+            <div
+                id="productDetails"
+                class="row justify-content-center"
+            >
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CART MODAL
+    ========================== -->
+
+    <div
+        class="modal fade"
+        id="cartModal"
+        tabindex="-1"
+    >
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        🛒 My Cart
+                    </h5>
+
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    >
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+
+                    <div id="cartItems">
+
+                        <p class="text-muted text-center">
+
+                            Your cart is empty.
+
+                        </p>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <div
+                        class="d-flex justify-content-between"
+                    >
+
+                        <strong>
+                            Total:
+                        </strong>
+
+
+                        <strong id="cartTotal">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="modal-footer">
+
+
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        data-bs-dismiss="modal"
+                    >
+
+                        Close
+
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-success"
+                        onclick="openCheckout()"
+                    >
+
+                        Checkout
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         CHECKOUT
+    ========================== -->
+
+    <section
+        id="checkoutSection"
+        class="py-5 bg-light d-none"
+    >
+
+        <div class="container">
+
+
+            <h2 class="text-center fw-bold mb-4">
+
+                Checkout
+
+            </h2>
+
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-6">
+
+
+                    <div class="card shadow">
+
+
+                        <div class="card-body p-4">
+
+
+                            <form id="checkoutForm">
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Full Name
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="name"
+                                        class="form-control"
+                                        placeholder="Enter your name"
+                                    >
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email
+                                    </label>
+
+
+                                    <input
+                                        type="email"
+                                        id="email"
+                                        class="form-control"
+                                        placeholder="Enter your email"
+                                    >
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Address
+                                    </label>
+
+
+                                    <textarea
+                                        id="address"
+                                        class="form-control"
+                                        placeholder="Enter your address"
+                                    ></textarea>
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Phone
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="phone"
+                                        class="form-control"
+                                        placeholder="10 digit phone"
+                                    >
+
+                                </div>
+
+
+                                <p
+                                    id="checkoutError"
+                                    class="text-danger"
+                                >
+                                </p>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-success w-100"
+                                >
+
+                                    Place Order
+
+                                </button>
+
+
+                            </form>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         MY ORDERS
+    ========================== -->
+
+    <section
+        id="ordersSection"
+        class="py-5 bg-light d-none"
+    >
+
+        <div class="container">
+
+
+            <h2 class="text-center fw-bold mb-4">
+
+                📦 My Orders
+
+            </h2>
+
+
+            <div id="ordersList">
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         LOGIN
+    ========================== -->
+
+    <section
+        id="loginSection"
+        class="py-5 bg-light d-none"
+    >
+
+        <div class="container">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-5">
+
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+
+                            <h2 class="text-center mb-4">
+
+                                🔐 Login
+
+                            </h2>
+
+
+                            <form id="loginForm">
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email
+                                    </label>
+
+
+                                    <input
+                                        type="email"
+                                        id="loginEmail"
+                                        class="form-control"
+                                        placeholder="Enter email"
+                                    >
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Password
+                                    </label>
+
+
+                                    <input
+                                        type="password"
+                                        id="loginPassword"
+                                        class="form-control"
+                                        placeholder="Enter password"
+                                    >
+
+                                </div>
+
+
+                                <p
+                                    id="loginError"
+                                    class="text-danger"
+                                >
+                                </p>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary w-100"
+                                >
+
+                                    Login
+
+                                </button>
+
+
+                            </form>
+
+
+                            <hr>
+
+
+                            <p class="text-center">
+
+                                Don't have an account?
+
+
+                                <button
+                                    class="btn btn-link"
+                                    onclick="showSignup()"
+                                >
+
+                                    Signup
+
+                                </button>
+
+                            </p>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         SIGNUP
+    ========================== -->
+
+    <section
+        id="signupSection"
+        class="py-5 bg-light d-none"
+    >
+
+        <div class="container">
+
+            <div class="row justify-content-center">
+
+                <div class="col-md-5">
+
+
+                    <div class="card shadow">
+
+                        <div class="card-body p-4">
+
+
+                            <h2 class="text-center mb-4">
+
+                                📝 Signup
+
+                            </h2>
+
+
+                            <form id="signupForm">
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Name
+                                    </label>
+
+
+                                    <input
+                                        type="text"
+                                        id="signupName"
+                                        class="form-control"
+                                        placeholder="Enter name"
+                                    >
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Email
+                                    </label>
+
+
+                                    <input
+                                        type="email"
+                                        id="signupEmail"
+                                        class="form-control"
+                                        placeholder="Enter email"
+                                    >
+
+                                </div>
+
+
+                                <div class="mb-3">
+
+                                    <label class="form-label">
+                                        Password
+                                    </label>
+
+
+                                    <input
+                                        type="password"
+                                        id="signupPassword"
+                                        class="form-control"
+                                        placeholder="Minimum 6 characters"
+                                    >
+
+                                </div>
+
+
+                                <p
+                                    id="signupError"
+                                    class="text-danger"
+                                >
+                                </p>
+
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-success w-100"
+                                >
+
+                                    Create Account
+
+                                </button>
+
+
+                            </form>
+
+
+                            <hr>
+
+
+                            <p class="text-center">
+
+                                Already have an account?
+
+
+                                <button
+                                    class="btn btn-link"
+                                    onclick="showLogin()"
+                                >
+
+                                    Login
+
+                                </button>
+
+                            </p>
+
+
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- Bootstrap JS -->
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    >
+    </script>
+
+
+    <!-- Our JavaScript -->
+
+    <script src="shop.js"></script>
+
+
+</body>
+
+</html>
